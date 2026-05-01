@@ -1,0 +1,70 @@
+{
+  "service": {
+    "name": "dependency-scanner-service",
+    "version": "1.0.0",
+    "host": "0.0.0.0",
+    "port": 3003
+  },
+  "services": {
+    "languageDetection": {
+      "baseUrl": "http://language-detection-service:3001",
+      "endpoints": {
+        "detect": "/api/detect",
+        "health": "/health"
+      },
+      "timeout": 30000
+    }
+  },
+  "externalApis": {
+    "osv": {
+      "baseUrl": "https://api.osv.dev",
+      "endpoints": {
+        "query": "/v1/query",
+        "queryBatch": "/v1/querybatch"
+      },
+      "timeout": 60000
+    }
+  },
+  "database": {
+    "url": "postgresql://postgres:password@prd-postgres:5432/securestack",
+    "pool": {
+      "min": 5,
+      "max": 20
+    }
+  },
+  "redis": {
+    "host": "prd-redis",
+    "port": 6379,
+    "password": "",
+    "db": 0
+  },
+  "rabbitmq": {
+    "url": "amqp://prd-rabbitmq:5672",
+    "exchange": "securestack",
+    "queues": {
+      "scanRequests": "scan-requests",
+      "scanResults": "scan-results"
+    }
+  },
+  "cors": {
+    "origins": ["https://securestack.com", "https://app.securestack.com"]
+  },
+  "logging": {
+    "level": "warn",
+    "format": "json"
+  },
+  "monitoring": {
+    "enabled": true,
+    "port": 9091
+  },
+  "scan": {
+    "maxConcurrent": 20,
+    "timeoutMs": 300000,
+    "maxFileSizeMb": 10,
+    "maxFilesPerScan": 100000
+  },
+  "scanners": {
+    "secretsEntropyThreshold": 4.5,
+    "dependencyCheckTimeout": 60000
+  }
+}
